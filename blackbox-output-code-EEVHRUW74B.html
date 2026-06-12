@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana 💜 Madalena</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .nomes {
+            font-size: 1.5em;
+            color: #e91e63;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .coracao {
+            font-size: 2.5em;
+            margin: 10px 0;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.6em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .contador {
+            background: linear-gradient(135deg, #e91e63, #ff5722);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .dias {
+            font-size: 4em;
+            font-weight: bold;
+        }
+        
+        .label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .mensagem {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.8;
+            padding: 20px;
+            background: #fff5f7;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #e91e63;
+            white-space: pre-wrap;
+        }
+        
+        .botao {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        
+        .botao:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            .dias {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nomes">Ana & Madalena</div>
+        <div class="coracao">💜</div>
+        <h1>Faltam X dias...</h1>
+        <p class="subtitle">Para nosso PRIMEIRO encontro!</p>
+        
+        <div class="contador">
+            <div class="dias" id="dias">0</div>
+            <div class="label">dias para te conhecer 💕</div>
+        </div>
+        
+        <div class="mensagem" id="mensagem">
+            Carregando mensagem fofinha...
+        </div>
+        
+        <button class="botao" onclick="novaMensagem()">💖 Nova mensagem</button>
+    </div>
+
+    <script>
+        // Data de HOJE: 12 de junho de 2026
+        const hoje = new Date('2026-06-12');
+        
+        // Data do PRIMEIRO encontro: 23 de dezembro de 2026
+        const dataEncontro = new Date('2026-12-23');
+        
+        function calcularDias() {
+            const diff = dataEncontro - hoje;
+            const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            return dias;
+        }
+        
+        document.getElementById('dias').textContent = calcularDias();
+        
+        //✨ Mensagens fofinhas com os nomes ✨
+        const mensagens = [
+            "Ana, mal posso esperar para te ver pela primeira vez! 😍\nMadalena, cada segundo vale a pena!",
+            "Madalena, você é a pessoa que eu mais quero conhecer! 🥺\nContando os dias, Ana! 💕",
+            "Ana, meu coração já está te esperando! 💜\nVamos fazer história juntos, Madalena?",
+            "Faltam poucos dias para o dia mais especial, Madalena! ✨\nA primeira vez que nos vermos vai ser inesquecível!",
+            "Ana, desde que te conheci, só penso em ti! 💭\nContando os dias para te ter do meu lado, Madalena! 💕",
+            "Madalena, você ilumina meus dias mesmo à distância! 🌟\nMal posso esperar para te conhecer, Ana!",
+            "Meu sorriso aumenta toda vez que penso em nós, Madalena! 😊\nLogo vou poder te abraçar, Ana! 💕",
+            "A distância não diminui minha ansiedade de te ver, Madalena! 🥰\nCada dia que passa é um dia a menos, Ana!",
+            "Você é meu motivo para contar os dias, Madalena! 📅\n23 de dezembro vai chegar e vai ser perfeito! 💕",
+            "Sou a pessoa mais feliz do mundo pensando em você, Ana! 🌈\nPrimeiro encontro = muitas borboletas!",
+            "Estar longe é difícil, mas pensar em você é fácil, Madalena! 💭\nContando os segundos, Ana! ⏰",
+            "Tenho certeza que vai valer a pena esperar, Madalena! 💪\nNosso primeiro encontro vai ser mágico! ✨",
+            "Você é tudo o que eu mais espero na vida, Ana! 🎀\nMal consigo dormir de pensar nisso!",
+            "Essa espera está me deixando agoniada de te ver, Madalena! 😍\nPrimeira vez = muitas borboletas na barriga!",
+            "Meu coração acelera só de pensar no dia 23, Ana! 💗\nVamos fazer o primeiro de muitos encontros!",
+            "Te encontrar vai ser o melhor presente, Madalena! 🎁\nContando os dias com carinho! 💕",
+            "Você é especial demais para apressar algo bom, Ana! ⏳\nMas só de saber que vai acontecer, já me faz feliz! 😊",
+            "Cada dia que passa, a expectativa cresce, Madalena! 📈\nMal posso aguardar para te dar um abraço! 🤗",
+            "A melhor coisa dessa espera é saber o porquê, Ana! 💕\nÉ por você, Madalena, sempre por você! 🥹",
+            "Sei que vai ser inesquecível porque envolve nós dois, Madalena! 💑\nPrimeiro encontro de muitas histórias!"
+        ];
+        
+        // Escolhe mensagem aleatória
+        function novaMensagem() {
+            const random = Math.floor(Math.random() * mensagens.length);
+            document.getElementById('mensagem').textContent = mensagens[random];
+        }
+        
+        // Inicia com mensagem aleatória
+        novaMensagem();
+    </script>
+</body>
+</html>
